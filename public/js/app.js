@@ -7,44 +7,12 @@ document.addEventListener('DOMContentLoaded', function () {
   // ── AOS Init ─────────────────────────────────────
   AOS.init({ once: true, offset: 80, easing: 'ease-out-cubic' });
 
-  // ── Custom Cursor ────────────────────────────────
-  const dot  = document.getElementById('cursorDot');
-  const ring = document.getElementById('cursorRing');
-  if (dot && ring) {
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    (function animate() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      dot.style.left  = mx + 'px';
-      dot.style.top   = my + 'px';
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(animate);
-    })();
-    // Hover expand on interactive elements
-    document.querySelectorAll('a, button, [data-video-id]').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        ring.style.width  = '56px';
-        ring.style.height = '56px';
-        ring.style.borderColor = '#22c55e';
-        dot.style.opacity = '0';
-      });
-      el.addEventListener('mouseleave', () => {
-        ring.style.width  = '36px';
-        ring.style.height = '36px';
-        ring.style.borderColor = '#22c55e';
-        dot.style.opacity = '1';
-      });
-    });
-  }
 
   // ── Navbar Scroll ────────────────────────────────
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
+// DISABLED NAVBAR SCRIPT (no navbar in layout)
 
+
+// AOS.init({ once: true, offset: 80, easing: 'ease-out-cubic' });
   // ── Mobile Drawer ────────────────────────────────
   const hamburger     = document.getElementById('hamburger');
   const mobileDrawer  = document.getElementById('mobileDrawer');
